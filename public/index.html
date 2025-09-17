@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messenger BY RITH</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Login Screen -->
+    <div id="loginScreen">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input id="loginUser" name="username" placeholder="Username" required>
+        <input id="loginPass" type="password" name="password" placeholder="Password" required>
+        <button id="loginBtn" type="submit">Login</button>
+      </form>
+      <div id="loginMsg" class="small muted"></div>
+    </div>
+
+    <!-- Profile -->
+    <div class="profile">
+      <h3>About Me</h3>
+      <p id="profileName">Name: —</p>
+      <p id="profileDesc">I love coding and playing Tic-Tac-Toe!</p>
+      <p>
+        Facebook: 
+        <a href="https://web.facebook.com/hy4rith" target="_blank" id="profileFB">
+          https://web.facebook.com/hy4rith
+        </a>
+      </p>
+    </div>
+
+    <!-- Game + Chat -->
+    <div id="gameScreen" style="display: none;">
+      <header><h1>Tic-Tac-Toe Real-Time</h1></header>
+      <main>
+        <section class="left">
+          <div id="status">Not connected</div>
+          <div class="board" id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+          </div>
+          <div class="controls">
+            <button id="findMatchBtn" type="button">Find Match</button>
+            <button id="resetBtn" type="button">Reset</button>
+            <div id="opponent">Opponent: —</div>
+          </div>
+          <div class="scoreboard">
+            <p id="playerScore">You: 0</p>
+            <p id="opponentScore">Opponent: 0</p>
+          </div>
+        </section>
+
+        <section class="right">
+          <div class="chat">
+            <div class="chat-messages" id="chatMessages"></div>
+            <form id="chatForm">
+              <input id="chatInput" placeholder="Type a message" required>
+              <button type="submit">Send</button>
+            </form>
+          </div>
+          <div class="users">
+            <h3>Online</h3>
+            <ul id="usersList"></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./code.js"></script>
+</body>
+</html>
